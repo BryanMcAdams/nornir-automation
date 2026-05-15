@@ -1,0 +1,34 @@
+{# Route policies for edge peering #}
+route-policy RPL_TRANSIT_IN
+  pass
+end-policy
+!
+route-policy RPL_TRANSIT_OUT
+  pass
+end-policy
+!
+route-policy RPL_PNI_IN
+  pass
+end-policy
+!
+route-policy RPL_PNI_OUT
+  pass
+end-policy
+!
+route-policy RPL_IXP_IN
+  pass
+end-policy
+!
+route-policy RPL_IXP_OUT
+  pass
+end-policy
+!
+route-policy RPL_SERVER_IN
+  pass
+end-policy
+!
+route-policy RPL_SERVER_OUT
+  set next-hop self
+  pass
+end-policy
+!

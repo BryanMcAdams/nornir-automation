@@ -1,0 +1,6 @@
+leaf:
+  data:
+    groups:
+      - MLAG
+      - BGP
+      - SERVICES

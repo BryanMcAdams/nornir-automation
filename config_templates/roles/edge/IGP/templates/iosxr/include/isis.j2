@@ -1,0 +1,31 @@
+router isis EDGE
+ is-type level-2-only
+ net 49.0001.{{ host.data.underlay_loopbacks[0].ipv4 | ip | replace('.', '') }}.00
+ log adjacency changes
+ address-family ipv4 unicast
+  metric-style wide
+  router-id {{ host.data.underlay_loopbacks[0].ipv4 | ip }}
+ !
+ address-family ipv6 unicast
+  metric-style wide
+ !
+ interface {{ host.data.underlay_loopbacks[0].name }}
+  passive
+  address-family ipv4 unicast
+  address-family ipv6 unicast
+ !
+{% for interface in host.data.internal_interfaces %}
+ interface {{ interface.name }}
+  circuit-type level-2-only
+  point-to-point
+{% if interface.bfd is defined and interface.bfd %}
+  bfd minimum-interval 100
+  bfd multiplier 3
+  bfd fast-detect ipv4
+{% endif %}
+  address-family ipv4 unicast
+   metric 10
+  !
+ !
+{% endfor %}
+!

@@ -1,0 +1,29 @@
+{# VXLAN EVPN overlay services - only on leaf devices #}
+{% if host.data.role == 'leaf' %}
+!
+interface nve1
+  no shutdown
+  host-reachability protocol bgp
+  source-interface loopback1
+  global ingress-replication protocol bgp
+!
+{% if host.data.virtual_interfaces is defined %}
+{% for vif in host.data.virtual_interfaces %}
+vlan {{ vif.vlan }}
+  name {{ vif.descr }}
+!
+interface Vlan{{ vif.vlan }}
+  description {{ vif.descr }}
+  no shutdown
+{% if vif.vrf is defined %}
+  vrf member {{ vif.vrf }}
+{% endif %}
+  ip address {{ vif.ipv4 }}
+{% if vif.ipv6 is defined %}
+  ipv6 address {{ vif.ipv6 }}
+{% endif %}
+  fabric forwarding mode anycast-gateway
+!
+{% endfor %}
+{% endif %}
+{% endif %}

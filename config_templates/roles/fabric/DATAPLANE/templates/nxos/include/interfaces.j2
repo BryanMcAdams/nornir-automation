@@ -1,0 +1,28 @@
+{# Routed uplink interfaces #}
+{% for interface in host.data.network_interfaces %}
+interface {{ interface.name }}
+  description [remote:{{ interface.remote }}] [remote_int:{{ interface.remote_int }}]
+  no switchport
+  mtu {{ interface.mtu }}
+  ip address {{ interface.ipv4 }}
+{% if interface.ipv6 is defined %}
+  ipv6 address {{ interface.ipv6 }}
+{% endif %}
+  ip router isis FABRIC
+  no shutdown
+!
+{% endfor %}
+{# LAG members #}
+{% for lag in host.data.lag_members if lag.enable %}
+interface {{ lag.member }}
+  description [remote:{{ lag.remote }}] [remote_int:{{ lag.remote_int }}]
+  no switchport
+  mtu {{ lag.mtu }}
+{% if lag.mlag %}
+  channel-group {{ lag.id }} mode active
+{% else %}
+  channel-group {{ lag.id }} mode active
+{% endif %}
+  no shutdown
+!
+{% endfor %}

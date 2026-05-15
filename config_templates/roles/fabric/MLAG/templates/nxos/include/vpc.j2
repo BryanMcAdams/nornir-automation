@@ -1,0 +1,19 @@
+vpc domain 1
+  peer-switch
+  role priority 1
+  peer-keepalive destination {{ host.data.partner_ka }} source {{ host.data.management_v4 | ip }} vrf management
+  delay restore 180
+  peer-gateway
+  auto-recovery
+  ip arp synchronize
+!
+{# VPC peer-link #}
+{% for lag in host.data.lag_members if lag.mlag %}
+interface port-channel{{ lag.id }}
+  description VPC PEER-LINK [remote:{{ lag.remote }}]
+  switchport
+  switchport mode trunk
+  spanning-tree port type network
+  vpc peer-link
+!
+{% endfor %}

@@ -1,0 +1,135 @@
+pe01.nyc1:
+   hostname: 10.100.225.46
+   data:
+      network: backbone
+      role: ProviderEdge
+      platform: iosxr
+      xr_7: true
+      dnx: false
+      management_int: 0/RP0/CPU0/0
+      management_gw: 10.100.225.1
+      management_0: 10.100.225.46/25
+      max_sid_depth: 6
+      bgp_rrc: true
+      bgp_rr: false
+      netflow: true
+      xrd: false
+      installed_modules:
+        - slot: 0/0
+          type: 8K-MPA-16H
+        - slot: 0/1
+          type: 8K-MPA-16Z2D
+      port_hw_module:
+        - location: 0/1
+          instance: 0
+          port_ranges:
+            - port: 16
+              mode: 400
+            - port: 18
+              mode: 400
+
+      static_routes:
+        - {enable: false}
+
+      ebgp_peers:
+        - { enable: false }
+
+      ibgp_peers:
+        - { enable: false }
+
+      optics:
+        - {enable: false}
+
+      breakout:
+        - {enable: false}
+
+      Flex_Algo_Membership:
+         - 128
+         - 129
+
+      bfd_multipath:
+        - {enable: true, location: 0/0 }
+        - {enable: true, location: 0/1 }
+
+      sr_pce:
+        - ip: 10.100.4.130
+          precedence: 1
+        - ip: 10.100.4.2
+          precedence: 2
+
+      route_reflectors:
+        - ip: 10.100.4.130
+          precedence: 1
+        - ip: 10.100.4.131
+          precedence: 2
+
+      bundle_members:
+        - {enable: true, member: Hu0/0/0/14, id: 1, remote: "pe02.nyc1", remote_int: "Hu0/0/0/14", macsec: true}
+        - {enable: true, member: Hu0/0/0/15, id: 1, remote: "pe02.nyc1", remote_int: "Hu0/0/0/15", macsec: true}
+        - {enable: true, member: FH0/1/0/16, id: 2, remote: "p01.nyc1", remote_int: "FH0/6/0/0", macsec: true}
+        - {enable: true, member: FH0/1/0/18, id: 3, remote: "p02.nyc1", remote_int: "FH0/6/0/0", macsec: true}
+        - {enable: true, member: TF0/1/0/0, id: 10, remote: "bleaf01.nyc1", remote_int: "Eth1/29", macsec: false}
+        - {enable: true, member: TF0/1/0/1, id: 10, remote: "bleaf01.nyc1", remote_int: "Eth1/30", macsec: false}
+        - {enable: true, member: Hu0/0/0/4, id: 14, remote: "ie01.nyc1", remote_int: "Et26/1", macsec: false}
+        - {enable: true, member: Hu0/0/0/5, id: 15, remote: "ie02.nyc1", remote_int: "Et26/1", macsec: false}
+        - {enable: true, member: Hu0/0/0/6, id: 16, remote: "brt01.nyc1", remote_int: "Et84/1", macsec: false}
+        - {enable: true, member: Hu0/0/0/7, id: 17, remote: "brt02.nyc1", remote_int: "Et84/1", macsec: false}
+
+      network_interfaces:
+        - {name: Bundle-Ether1, remote: "pe02.nyc1", vlan: 0, color: 0, igp_metric: 100, ipv4: 10.100.9.8/31, mtu: 9216}
+        - {name: Bundle-Ether2, remote: "p01.nyc1", vlan: 0, color: RED, igp_metric: 100, ipv4: 10.100.9.10/31, mtu: 9216}
+        - {name: Bundle-Ether3, remote: "p02.nyc1", vlan: 0, color: BLUE, igp_metric: 100, ipv4: 10.100.9.12/31, mtu: 9216}
+
+      underlay_loopback:
+          loopback0: 10.100.4.132
+
+      multicast:
+        interfaces:
+          - {name: Loopback0 }
+          - {name: Bundle-Ether1 }
+          - {name: Bundle-Ether2 }
+          - {name: Bundle-Ether3 }
+
+      services:
+        l3_interfaces:
+          - {name: Loopback10, remote: "LOOPBACK10", vlan: 0, vrf: PRODUCTION, ipv4: 10.100.0.214/32, ipv6: "2001:db8:100:200::1/128"}
+          - {name: Bundle-Ether10, remote: "bleaf01.nyc1", vlan: 0, vrf: PRODUCTION, ipv4: 10.100.1.176/31, ipv6: "2001:db8:100:1c4:1001:bb01:ce01:0/127"}
+          - {name: Bundle-Ether11, remote: "bleaf02.nyc1", vlan: 0, vrf: PRODUCTION, ipv4: 10.100.1.178/31, ipv6: "2001:db8:100:1c4:1001:bb01:ce02:0/127"}
+          - {name: Loopback103, remote: "LOOPBACK103", vlan: 0, vrf: MEDIA_VOD, ipv4: 10.100.96.8/32, ipv6: "2001:db8:100:1100:103::1/128"}
+          - {name: Bundle-Ether10, remote: "bleaf01.nyc1", vlan: 103, vrf: MEDIA_VOD, ipv4: 10.100.125.8/31, ipv6: "2001:db8:100:11c1:103:bb01:ce01:0/127"}
+          - {name: Bundle-Ether16, remote: "brt01.nyc1", vlan: 0, vrf: PRODUCTION, ipv4: 10.100.9.124/31, ipv6: "2001:db8:100:fd:1001:bb01:bb03:0/127"}
+          - {name: Bundle-Ether17, remote: "brt02.nyc1", vlan: 0, vrf: PRODUCTION, ipv4: 10.100.9.126/31, ipv6: "2001:db8:100:fd:1001:bb01:bb04:0/127"}
+
+        l3vpn:
+         - name: PRODUCTION
+           bgp_neighbors:
+            - { enable: true, descr: "BLEAF01.NYC1", ipv4: 10.100.1.177, ipv6: "2001:db8:100:1c4:1001:bb01:ce01:1", peer_group: "BLEAF", rp4_out: "RPL_PASS_ALL", rp6_out: "RPL_PASS_ALL", rp4_in: "RPL_BLEAF_PROD_IPV4_IN", rp6_in: "RPL_BLEAF_PROD_IPV6_IN"}
+            - { enable: true, descr: "BLEAF02.NYC1", ipv4: 10.100.1.179, ipv6: "2001:db8:100:1c4:1001:bb01:ce02:1", peer_group: "BLEAF", rp4_out: "RPL_PASS_ALL", rp6_out: "RPL_PASS_ALL", rp4_in: "RPL_BLEAF_PROD_IPV4_IN", rp6_in: "RPL_BLEAF_PROD_IPV6_IN"}
+            - { enable: true, descr: "BRT01.NYC1", ipv4: 10.100.9.125, ipv6: "2001:db8:100:fd:1001:bb01:bb03:1", peer_group: "BRT", rp4_out: "RPL_BRT_PROD_IPV4_OUT", rp6_out: "RPL_BRT_PROD_IPV6_OUT", rp4_in: "RPL_BRT_PROD_IPV4_IN", rp6_in: "RPL_BRT_PROD_IPV6_IN"}
+            - { enable: true, descr: "BRT02.NYC1", ipv4: 10.100.9.127, ipv6: "2001:db8:100:fd:1001:bb01:bb04:1", peer_group: "BRT", rp4_out: "RPL_BRT_PROD_IPV4_OUT", rp6_out: "RPL_BRT_PROD_IPV6_OUT", rp4_in: "RPL_BRT_PROD_IPV4_IN", rp6_in: "RPL_BRT_PROD_IPV6_IN"}
+           imported_sites:
+             - NYC1
+             - DEN1
+             - SFO1
+
+         - name: MEDIA_VOD
+           bgp_neighbors:
+             - { enable: true, descr: "BLEAF01.NYC1", ipv4: 10.100.125.9, ipv6: "2001:db8:100:11c1:103:bb01:ce01:1", peer_group: "BLEAF", rp4_out: "RPL_CE_MEDIA_VOD_OUT", rp6_out: "RPL_CE_MEDIA_VOD_OUT", rp4_in: "RPL_CE_MEDIA_VOD_IN", rp6_in: "RPL_CE_MEDIA_VOD_IN" }
+           imported_sites:
+             - ANY
+
+         - name: MANAGEMENT
+           bgp_neighbors:
+             - { enable: true, descr: "MGMT-SW01.NYC1", ipv4: 10.100.1.185, ipv6: "2001:db8:100:1c0:102:bb01:ce03:1", peer_group: "MGMT", rp4_out: "RPL_CE_MGMT_OUT", rp6_out: "RPL_CE_MGMT_OUT", rp4_in: "RPL_CE_MGMT_IN", rp6_in: "RPL_CE_MGMT_IN" }
+           imported_sites:
+             - ANY
+
+        mvpn:
+          - name: PRODUCTION
+
+   groups:
+      - ProviderEdge
+      - NYC1
+      - all_bb
+      - iosxr
+      - platform8712

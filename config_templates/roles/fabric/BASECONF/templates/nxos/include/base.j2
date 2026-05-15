@@ -1,0 +1,17 @@
+hostname {{ host.name }}
+!
+clock timezone UTC 0 0
+!
+logging server {{ host.get("logging_servers", [""])[0] }} port {{ host.get("logging_port", "") }} use-vrf management
+logging source-interface mgmt0
+logging level local7 6
+!
+no ip domain-lookup
+ip domain-name net.meridian.example.com
+ip name-server {{ host.get("primary_dns_server", "") }} use-vrf management
+!
+banner motd ^
+*** AUTHORIZED ACCESS ONLY ***
+{{ host.name }}
+^
+!

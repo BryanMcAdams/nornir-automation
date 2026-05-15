@@ -1,0 +1,17 @@
+{# Multicast VPN configuration #}
+{% for mvpn in host.data.services.mvpn %}
+multicast-routing
+ vrf {{ mvpn.name }}
+  address-family ipv4
+   interface all enable
+  !
+ !
+!
+router pim
+ vrf {{ mvpn.name }}
+  address-family ipv4
+   rp-address {{ host.get("rp_address", "") }}
+  !
+ !
+!
+{% endfor %}

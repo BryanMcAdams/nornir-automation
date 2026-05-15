@@ -1,0 +1,28 @@
+vpnce01.lon1:
+   hostname: 172.22.66.254
+   data:
+      network: flexvpn
+      role: edge
+      platform: iosxe
+      true_oob: false
+      primary: NYC1
+
+      loopback0:
+        ipv4: "198.51.100.246"
+
+      loopback1:
+        ipv4: "172.22.66.254"
+
+      network_interfaces:
+        - {name: "Gi0/0/0", remote: "sw01.lon1", remote_int: "Eth1/41", ipv4: "172.22.66.240/31"}
+        - {name: "Gi0/0/1", remote: "sw02.lon1", remote_int: "Eth1/41", ipv4: "172.22.66.242/31"}
+
+      provider_interfaces:
+        - {name: "Te1/0/48", remote: "ecr01.lon1", remote_int: "Et21/4"}
+        - {name: "vlan 110", remote: "ecr01.lon1", ipv4: "172.22.66.236/31"}
+
+   groups:
+      - LON1
+      - flexvpn
+      - iosxe
+      - platformC8500L

@@ -1,0 +1,7 @@
+config_gen/
+config_backups/
+*.log
+__pycache__/
+.env
+*.pyc
+merged_*_no_modify.yaml

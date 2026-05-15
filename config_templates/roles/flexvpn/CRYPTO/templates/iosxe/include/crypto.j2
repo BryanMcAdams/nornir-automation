@@ -1,0 +1,27 @@
+crypto ikev2 proposal IKEv2-PROPOSAL
+ encryption aes-cbc-256
+ integrity sha512
+ group 21
+!
+crypto ikev2 policy IKEv2-POLICY
+ proposal IKEv2-PROPOSAL
+!
+crypto ikev2 keyring FLEXVPN-KEYRING
+ peer HUB
+  address 0.0.0.0 0.0.0.0
+  pre-shared-key FLEXVPN_PSK_PLACEHOLDER
+ !
+!
+crypto ikev2 profile FLEXVPN-PROFILE
+ match identity remote address 0.0.0.0
+ authentication remote pre-share
+ authentication local pre-share
+ keyring local FLEXVPN-KEYRING
+!
+crypto ipsec transform-set IPSEC-TRANSFORM esp-aes 256 esp-sha512-hmac
+ mode tunnel
+!
+crypto ipsec profile FLEXVPN-IPSEC
+ set transform-set IPSEC-TRANSFORM
+ set ikev2-profile FLEXVPN-PROFILE
+!

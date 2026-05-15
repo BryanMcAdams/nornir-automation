@@ -1,0 +1,22 @@
+ipv4 access-list ACL_EDGE_INBOUND_V4
+ 10 remark *** DENY RFC1918 ***
+ 20 deny ipv4 10.0.0.0 0.255.255.255 any
+ 30 deny ipv4 172.16.0.0 0.15.255.255 any
+ 40 deny ipv4 192.168.0.0 0.0.255.255 any
+ 50 remark *** DENY BOGONS ***
+ 60 deny ipv4 0.0.0.0/8 any
+ 70 deny ipv4 127.0.0.0/8 any
+ 80 deny ipv4 169.254.0.0/16 any
+ 90 deny ipv4 224.0.0.0/4 any
+ 100 deny ipv4 240.0.0.0/4 any
+ 110 remark *** DENY OUR OWN SPACE ***
+{% for prefix in host.get("public_v4", []) %}
+ {{ 120 + loop.index0 * 10 }} deny ipv4 {{ prefix }} any
+{% endfor %}
+ 200 remark *** DENY TO OUR LOOPBACKS ***
+{% for loopback in host.data.underlay_loopbacks %}
+ {{ 210 + loop.index0 * 10 }} deny ipv4 any host {{ loopback.ipv4 | ip }}
+{% endfor %}
+ 900 remark *** PERMIT ALL OTHER ***
+ 910 permit ipv4 any any
+!

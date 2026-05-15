@@ -1,0 +1,5 @@
+snmp-server community READONLY RO
+snmp-server host {{ host.get("snmp_server", "") }} traps version 2c READONLY
+snmp-server ifindex persist
+snmp-server trap-source MgmtEth{{ host.data.management_int }}
+!

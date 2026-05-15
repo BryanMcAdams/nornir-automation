@@ -1,0 +1,27 @@
+{# eBGP EVPN overlay peering to route servers #}
+{% set site_data = None %}
+{% for group in host.groups %}
+{% if group.data.get('route_servers') is defined %}
+{% set site_data = group.data %}
+{% endif %}
+{% endfor %}
+!
+router bgp {{ host.get("route_server_asn", "65000") }}
+  router-id {{ host.data.underlay_loopbacks[0].ipv4 | ip }}
+  bestpath as-path multipath-relax
+  address-family ipv4 unicast
+    redistribute direct route-map PERMIT_LOOPBACK
+  address-family l2vpn evpn
+    advertise-pip
+!
+{% if site_data and site_data.route_servers is defined %}
+{% for rs in site_data.route_servers %}
+  neighbor {{ rs.ipv4 }}
+    remote-as {{ host.get("route_server_asn", "65000") }}
+    update-source loopback0
+    address-family l2vpn evpn
+      send-community extended
+      route-reflector-client
+!
+{% endfor %}
+{% endif %}

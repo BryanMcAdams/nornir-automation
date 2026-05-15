@@ -1,0 +1,15 @@
+flow exporter-map SFLOW
+ version ipfix
+ transport udp 6343
+{% for dest in host.get("sflow_destinations", []) %}
+ destination {{ dest.ip }} port {{ dest.port }}
+{% endfor %}
+!
+flow monitor-map EDGE-MONITOR
+ record ipv4
+ exporter SFLOW
+ cache entries 500000
+!
+sampler-map EDGE-SAMPLER
+ random 1 out-of {{ host.get("sflow_sample_rate", 10000) }}
+!

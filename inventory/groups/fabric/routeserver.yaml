@@ -1,0 +1,4 @@
+routeserver:
+  data:
+    groups:
+      - BGP

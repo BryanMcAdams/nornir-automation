@@ -1,0 +1,7 @@
+{% if host.get("bfd", "") %}
+bfd
+{% for loc in host.data.bfd_multipath if loc.enable %}
+ multipath include location {{ loc.location }}
+{% endfor %}
+!
+{% endif %}

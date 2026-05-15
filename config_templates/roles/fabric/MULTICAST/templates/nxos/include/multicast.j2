@@ -1,0 +1,18 @@
+ip pim ssm range 232.0.0.0/8
+!
+{% for rp in host.get("rendezvous_points", []) %}
+{% for group in rp.groups %}
+ip pim rp-address {{ rp.rp }} group-list {{ group }}
+{% endfor %}
+{% endfor %}
+!
+{% for loopback in host.data.underlay_loopbacks %}
+interface {{ loopback.name }}
+  ip pim sparse-mode
+!
+{% endfor %}
+{% for interface in host.data.network_interfaces %}
+interface {{ interface.name }}
+  ip pim sparse-mode
+!
+{% endfor %}

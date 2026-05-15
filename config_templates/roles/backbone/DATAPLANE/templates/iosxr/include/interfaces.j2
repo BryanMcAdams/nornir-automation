@@ -1,0 +1,38 @@
+{#Configure DATA interfaces#}
+{% for interface in host.data.network_interfaces %}
+!
+interface {{ interface.name }}
+  description [remote:{{ interface.remote }}]
+  mtu {{interface.mtu}}
+{% if interface.vlan != 0 %}
+  encapsulation dot1q {{ interface.vlan }}
+{% endif %}
+{% if ('Bundle-Ether' not in interface.name) and (interface.vlan == 0) %}
+  carrier-delay up 0 down 0
+{% endif %}
+{% if host.data.role in ['ProviderEdge', 'RRR'] and 'pe02' in (interface.remote | default('') | lower) %}
+  ipv4 address {{ interface.ipv4 }}
+{% elif host.data.role in ['ProviderEdge', 'RRR'] %}
+  ipv4 address {{ interface.ipv4 | peer_ip_with_mask }}
+{% else %}
+  ipv4 address {{ interface.ipv4 }}
+{% endif %}
+{% if host.get("netflow", "") %}
+  flow ipv4 monitor MONITOR sampler SAMPLER ingress
+{% endif %}
+  load-interval 30
+!
+{% endfor %}
+{% for bundle in host.data.bundle_members if bundle.enable %}
+interface {{ bundle.member }}
+ description [remote:{{ bundle.remote }}] [remote_int:{{ bundle.remote_int }}]
+ bundle id {{ bundle.id }} mode active
+ lldp
+  enable
+ carrier-delay up 0 down 0
+ load-interval 30
+!
+{% endfor %}
+!
+root
+!

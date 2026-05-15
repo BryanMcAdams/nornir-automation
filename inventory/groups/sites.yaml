@@ -1,0 +1,54 @@
+NYC1:
+  data:
+    site: "nyc1"
+    pop_code: "1001"
+    pods:
+      a: "65401.10001"
+      b: "65401.10002"
+    route_server_asn: "65401.10099"
+    bleaf_asn: "65401.10001"
+    brt_asn: "65400"
+    prefer_local_cloud: true
+    local_mcast_rp: 10.100.4.255
+    fabric_anycast_gw: "0e00.0100.0001"
+    evpn_peers:
+      - 10.100.8.0/25
+      - 10.100.8.128/25
+    route_servers:
+      - ipv4: 10.100.4.253
+        ipv6: 2001:db8:100:210::253
+        name: rs01.nyc1
+      - ipv4: 10.100.4.254
+        ipv6: 2001:db8:100:210::254
+        name: rs02.nyc1
+
+DEN1:
+  data:
+    site: "den1"
+    pop_code: "2001"
+    pods:
+      a: "65402.10001"
+      b: "65402.10002"
+    route_server_asn: "65402.10099"
+    bleaf_asn: "65402.10001"
+    brt_asn: "65400"
+    prefer_local_cloud: false
+    local_mcast_rp: 10.101.4.255
+    fabric_anycast_gw: "0e00.0101.0001"
+    route_servers:
+      - ipv4: 10.101.4.253
+        ipv6: 2001:db8:101:210::253
+        name: rs01.den1
+      - ipv4: 10.101.4.254
+        ipv6: 2001:db8:101:210::254
+        name: rs02.den1
+
+SFO1:
+  data:
+    site: "sfo1"
+    pop_code: "3001"
+
+LON1:
+  data:
+    site: "lon1"
+    pop_code: "4001"

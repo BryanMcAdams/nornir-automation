@@ -1,0 +1,11 @@
+feature tacacs+
+!
+aaa group server tacacs+ TACACS
+  server host {{ host.get("tacacs_servers", ["10.100.40.50"])[0] }}
+  use-vrf management
+  source-interface mgmt0
+!
+aaa authentication login default group TACACS local
+aaa authorization commands default group TACACS local
+aaa accounting default group TACACS
+!

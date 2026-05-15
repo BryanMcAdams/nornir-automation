@@ -1,0 +1,33 @@
+router bgp {{ host.get("asn", "") }}
+{% for vpn in host.data.services.l3vpn %}
+ vrf {{ vpn.name }}
+  rd auto
+  address-family ipv4 unicast
+   redistribute connected
+  !
+  address-family ipv6 unicast
+   redistribute connected
+  !
+{% for neighbor in vpn.bgp_neighbors if neighbor.enable %}
+  neighbor {{ neighbor.ipv4 }}
+   remote-as {{ host.get("asn", "") }}
+   description {{ neighbor.descr }}
+   address-family ipv4 unicast
+    route-policy {{ neighbor.rp4_in }} in
+    route-policy {{ neighbor.rp4_out }} out
+   !
+{% if neighbor.ipv6 is defined %}
+  neighbor {{ neighbor.ipv6 }}
+   remote-as {{ host.get("asn", "") }}
+   description {{ neighbor.descr }}
+   address-family ipv6 unicast
+    route-policy {{ neighbor.rp6_in }} in
+    route-policy {{ neighbor.rp6_out }} out
+   !
+{% endif %}
+{% endfor %}
+ !
+{% endfor %}
+!
+root
+!

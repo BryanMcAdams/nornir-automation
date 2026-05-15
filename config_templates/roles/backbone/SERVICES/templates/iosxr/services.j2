@@ -1,0 +1,10 @@
+{% if host.data.services.l3vpn is defined and host.data.services.l3vpn %}
+!
+{% include "include/l3vpn/vrf.j2" %}
+!
+{% include "include/l3vpn/bgp.j2" %}
+{% endif %}
+!
+{% if host.data.services.get('mvpn') %}
+{% include "include/mvpn/vrf.j2" %}
+{% endif %}

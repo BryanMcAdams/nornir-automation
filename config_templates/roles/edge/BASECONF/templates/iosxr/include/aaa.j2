@@ -1,0 +1,8 @@
+aaa authentication login default group tacacs+ local
+aaa authorization exec default group tacacs+ local
+aaa accounting exec default start-stop group tacacs+
+!
+{% for server in host.get("tacacs_servers", []) %}
+tacacs-server host {{ server }} port 49
+{% endfor %}
+!

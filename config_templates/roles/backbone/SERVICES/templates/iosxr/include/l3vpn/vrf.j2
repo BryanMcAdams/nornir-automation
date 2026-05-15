@@ -1,0 +1,42 @@
+{% for vpn in host.data.services.l3vpn %}
+vrf {{ vpn.name }}
+ address-family ipv4 unicast
+  import route-target
+{% for site in vpn.imported_sites %}
+{% if site == "ANY" %}
+   {{ host.get("asn", "") }}:{{ vpn.name | hash | truncate(4, True, '') }}
+{% else %}
+   {{ host.get("asn", "") }}:{{ loop.index }}
+{% endif %}
+{% endfor %}
+  !
+  export route-target
+   {{ host.get("asn", "") }}:{{ loop.index }}
+  !
+ !
+ address-family ipv6 unicast
+  import route-target
+{% for site in vpn.imported_sites %}
+   {{ host.get("asn", "") }}:{{ loop.index }}
+{% endfor %}
+  !
+  export route-target
+   {{ host.get("asn", "") }}:{{ loop.index }}
+  !
+ !
+!
+{% endfor %}
+{# L3 Interfaces for VRF services #}
+{% for interface in host.data.services.l3_interfaces %}
+interface {{ interface.name }}
+{% if interface.vlan != 0 %}
+  encapsulation dot1q {{ interface.vlan }}
+{% endif %}
+ description [remote:{{ interface.remote }}] [vrf:{{ interface.vrf }}]
+ vrf {{ interface.vrf }}
+ ipv4 address {{ interface.ipv4 }}
+{% if interface.ipv6 is defined %}
+ ipv6 address {{ interface.ipv6 }}
+{% endif %}
+!
+{% endfor %}

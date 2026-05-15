@@ -1,0 +1,7 @@
+{% if host.get("bfd", "") %}
+bfd interval 50 min_rx 50 multiplier 3
+!
+router isis FABRIC
+  bfd
+!
+{% endif %}

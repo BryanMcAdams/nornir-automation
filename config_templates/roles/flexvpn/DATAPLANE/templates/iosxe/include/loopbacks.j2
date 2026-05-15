@@ -1,0 +1,8 @@
+interface Loopback0
+ description UNDERLAY
+ ip address {{ host.data.loopback0.ipv4 }} 255.255.255.255
+!
+interface Loopback1
+ description MANAGEMENT
+ ip address {{ host.data.loopback1.ipv4 }} 255.255.255.255
+!

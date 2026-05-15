@@ -1,0 +1,13 @@
+{% for loopback in host.data.underlay_loopbacks %}
+interface {{ loopback.name }}
+  description {{ loopback.descr }}
+  ip address {{ loopback.ipv4 }}
+{% if loopback.ipv6 is defined %}
+  ipv6 address {{ loopback.ipv6 }}
+{% endif %}
+{% if loopback.secondary is defined %}
+  ip address {{ loopback.secondary }} secondary
+{% endif %}
+  ip router isis FABRIC
+!
+{% endfor %}

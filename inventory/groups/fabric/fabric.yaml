@@ -1,0 +1,41 @@
+fabric:
+  data:
+    logging_servers:
+      - 10.100.2.29
+
+    logging_port: 5514
+
+    ntp_servers:
+      - 10.100.192.153
+      - 10.100.192.68
+
+    primary_dns_server: 10.100.1.50
+    secondary_dns_server: 10.100.1.51
+
+    snmp_server: 10.100.120.26
+
+    bfd: true
+
+    rendezvous_points:
+      - rp: 10.100.255.30
+        site: NYC1
+        groups:
+          - 239.100.0.0/16
+
+      - rp: 10.101.255.30
+        site: DEN1
+        groups:
+          - 239.101.0.0/16
+
+      - rp: 10.100.255.255
+        site: GLOBAL
+        groups:
+          - 239.200.0.0/16
+          - 239.201.0.0/16
+
+    groups:
+      - BASECONF
+      - DATAPLANE
+      - BFD
+      - IGP
+      - MULTICAST

@@ -1,0 +1,92 @@
+hostname {{ host.name }}
+clock timezone UTC
+logging trap informational
+{% if not host.data.xrd %}
+logging events level informational
+{% endif %}
+logging facility local7
+{% if host.get("splunk_enable", "") %}
+logging {{ host.get("splunk_server", "")  }} vrf MGMT port {{ host.get("splunk_syslog_port", "")  }}
+{% endif %}
+logging hostnameprefix {{ host.name }}
+logging source-interface MgmtEth{{ host.data.management_int }}
+logging console debugging
+logging monitor debugging
+logging format rfc5424
+logging suppress duplicates
+logging events link-status software-interfaces
+service timestamps log datetime msec show-timezone year
+service timestamps debug datetime msec
+{% if not host.data.xr_7 %}
+service unsupported-transceiver
+{% endif %}
+{% if host.data.dnx %}
+hw-module profile segment-routing srv6 mode micro-segment format f3216
+{% endif %}
+domain name net.meridian.example.com
+domain lookup disable
+!
+vrf MGMT
+ address-family ipv4 unicast
+ !
+ address-family ipv6 unicast
+ !
+!
+domain vrf MGMT name-server {{ host.get("primary_dns_server", "") }}
+domain vrf MGMT lookup source-interface MgmtEth{{ host.data.management_int }}
+!
+call-home
+ vrf MGMT
+ service active
+ contact smart-licensing
+ source-interface MgmtEth0/RP0/CPU0/0
+ profile CiscoTAC-1
+  active
+  destination transport-method http
+ !
+!
+{% if not host.data.xrd %}
+ntp
+ server vrf MGMT {{ host.get("primary_ntp_server", "") }}
+ source vrf MGMT MgmtEth{{ host.data.management_int }}
+ update-calendar
+!
+{% endif %}
+!
+ssh server v2
+ssh server vrf MGMT
+ssh timeout 120
+ssh server netconf port 830
+ssh server netconf vrf MGMT
+ssh server logging
+ssh server session-limit 100
+ssh client vrf MGMT
+!
+netconf-yang agent
+ ssh
+!
+ipv4 access-list ACL_MGMT_ACCESS
+ 10  remark ** NMS Subnet **
+ 20  permit ipv4 10.100.120.0 0.0.1.255 any
+ 30  permit ipv4 10.100.192.0 0.0.1.255 any
+ 40  remark ** Monitoring **
+ 50  permit ipv4 10.100.40.0 0.0.0.255 any
+!
+line default
+ transport input ssh
+ access-class ingress ACL_MGMT_ACCESS
+ exec-timeout 0 0
+ width 107
+ length 37
+ absolute-timeout 0
+!
+vty-pool default 0 99 line-template default
+!
+xml agent tty
+ iteration off
+!
+netconf-yang agent ssh
+netconf agent tty
+!
+root
+!

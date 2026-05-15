@@ -1,0 +1,7 @@
+ProviderEdge:
+  data:
+    groups:
+      - SR-MPLS
+      - MACSEC
+      - BGP
+      - SERVICES

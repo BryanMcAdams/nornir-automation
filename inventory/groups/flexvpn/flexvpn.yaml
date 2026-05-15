@@ -1,0 +1,24 @@
+flexvpn:
+  data:
+    pop_codes:
+      SFO1: "3001"
+      LON1: "4001"
+      TKY1: "5001"
+      SYD1: "6001"
+
+    tunnel_ip:
+      vpnce01.lon1: "10"
+      vpnce02.lon1: "11"
+      vpnce01.tky1: "12"
+      vpnce02.tky1: "13"
+
+    bgp_asns:
+      LON1: "64899.12001"
+      TKY1: "64899.12002"
+      SYD1: "64899.12003"
+
+    groups:
+      - BASECONF
+      - CRYPTO
+      - DATAPLANE
+      - BGP

@@ -1,0 +1,19 @@
+hostname {{ host.name }}
+!
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+ip domain name net.meridian.example.com
+ip name-server 10.100.1.50
+!
+ntp server 10.100.192.15
+!
+aaa new-model
+aaa authentication login default local
+aaa authorization exec default local
+!
+ip ssh version 2
+!
+line vty 0 15
+ transport input ssh
+!

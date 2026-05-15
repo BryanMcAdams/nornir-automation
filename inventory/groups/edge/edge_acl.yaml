@@ -1,0 +1,11 @@
+edge_acl:
+  data:
+    # Company public IP space (used in ACLs)
+    public_v4:
+      - "198.51.100.0/24"
+      - "203.0.113.0/24"
+    public_v6:
+      - "2001:db8:edge::/48"
+
+    # Monitoring system ranges
+    monitoring_range_v4: "198.51.100.20/31"

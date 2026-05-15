@@ -1,0 +1,35 @@
+iosxr:
+  platform: iosxr
+  connection_options:
+    napalm:
+      extras:
+        optional_args:
+          transport: ssh
+    scrapli:
+      platform: cisco_iosxr
+
+nxos:
+  platform: nxos_ssh
+  connection_options:
+    scrapli:
+      platform: cisco_nxos
+
+eos:
+  platform: eos
+  connection_options:
+    napalm:
+      extras:
+        optional_args:
+          transport: ssh
+    scrapli:
+      platform: arista_eos
+
+iosxe:
+  platform: ios
+  connection_options:
+    napalm:
+      extras:
+        optional_args:
+          transport: ssh
+    scrapli:
+      platform: cisco_iosxe

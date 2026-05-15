@@ -1,0 +1,5 @@
+{% for ntp in host.get("ntp_servers", []) %}
+ntp server {{ ntp }} use-vrf management
+{% endfor %}
+ntp source-interface mgmt0
+!

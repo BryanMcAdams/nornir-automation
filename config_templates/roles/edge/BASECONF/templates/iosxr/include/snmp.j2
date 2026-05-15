@@ -1,0 +1,5 @@
+snmp-server community READONLY RO
+snmp-server host {{ host.get("snmp_server", "") }} traps version 2c READONLY
+snmp-server contact {{ host.get("snmp_contact", "netops@meridian-networks.example.com") }}
+snmp-server ifindex persist
+!

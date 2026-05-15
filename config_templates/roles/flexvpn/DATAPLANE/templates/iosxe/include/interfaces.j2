@@ -1,0 +1,7 @@
+{% for interface in host.data.network_interfaces %}
+interface {{ interface.name }}
+ description [remote:{{ interface.remote }}] [remote_int:{{ interface.remote_int }}]
+ ip address {{ interface.ipv4 | ip }} {{ interface.ipv4 | netmask }}
+ no shutdown
+!
+{% endfor %}

@@ -1,0 +1,4 @@
+snmp-server community READONLY ro
+snmp-server host {{ host.get("snmp_server", "") }} traps version 2c READONLY
+snmp-server source-interface traps mgmt0
+!

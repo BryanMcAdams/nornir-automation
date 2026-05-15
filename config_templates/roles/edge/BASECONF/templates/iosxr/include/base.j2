@@ -1,0 +1,26 @@
+hostname {{ host.name }}
+clock timezone UTC
+logging trap informational
+logging facility local7
+{% for log_srv in host.get("logging_servers", []) %}
+logging {{ log_srv.ip }} port {{ log_srv.port }}
+{% endfor %}
+logging hostnameprefix {{ host.name }}
+logging source-interface MgmtEth{{ host.data.management_int }}
+logging console debugging
+logging format rfc5424
+service timestamps log datetime msec show-timezone year
+service timestamps debug datetime msec
+domain name {{ host.get("dns_domain", "net.meridian.example.com") }}
+domain lookup disable
+domain name-server {{ host.get("primary_dns_server", "") }}
+!
+{% for ntp in host.get("ntp_servers", []) %}
+ntp server {{ ntp }}
+{% endfor %}
+!
+ssh server v2
+ssh timeout 120
+ssh server logging
+ssh server session-limit 50
+!

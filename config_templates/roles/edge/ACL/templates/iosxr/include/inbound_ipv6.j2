@@ -1,0 +1,14 @@
+ipv6 access-list ACL_EDGE_INBOUND_V6
+ 10 remark *** DENY BOGONS ***
+ 20 deny ipv6 ::/128 any
+ 30 deny ipv6 ::1/128 any
+ 40 deny ipv6 fe80::/10 any
+ 50 deny ipv6 fc00::/7 any
+ 60 deny ipv6 ff00::/8 any
+ 70 remark *** DENY OUR OWN SPACE ***
+{% for prefix in host.get("public_v6", []) %}
+ {{ 80 + loop.index0 * 10 }} deny ipv6 {{ prefix }} any
+{% endfor %}
+ 200 remark *** PERMIT ALL OTHER ***
+ 210 permit ipv6 any any
+!

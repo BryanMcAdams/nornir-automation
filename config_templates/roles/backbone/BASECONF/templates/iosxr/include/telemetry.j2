@@ -1,0 +1,23 @@
+telemetry model-driven
+ destination-group TELEMETRY
+  vrf MGMT
+  address-family ipv4 {{ host.get("telemetry_server", "") }} port {{ host.get("grpc_port", "") }}
+   encoding self-describing-gpb
+   protocol grpc no-tls
+  !
+ !
+ sensor-group INTERFACES
+  sensor-path Cisco-IOS-XR-infra-statsd-oper:infra-statistics/interfaces/interface/latest/generic-counters
+ !
+ sensor-group BGP
+  sensor-path Cisco-IOS-XR-ipv4-bgp-oper:bgp/instances/instance/instance-active/default-vrf/neighbors/neighbor
+ !
+ subscription INTERFACES
+  sensor-group-id INTERFACES sample-interval 30000
+  destination-id TELEMETRY
+ !
+ subscription BGP
+  sensor-group-id BGP sample-interval 60000
+  destination-id TELEMETRY
+ !
+!

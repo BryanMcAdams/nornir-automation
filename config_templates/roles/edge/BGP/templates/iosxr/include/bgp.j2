@@ -1,0 +1,83 @@
+router bgp {{ host.get("asn", "") }}
+ bgp router-id {{ host.data.underlay_loopbacks[0].ipv4 | ip }}
+ bgp bestpath as-path multipath-relax
+ !
+ address-family ipv4 unicast
+  maximum-paths ebgp 32
+  network {{ host.data.underlay_loopbacks[0].ipv4 }}
+ !
+ address-family ipv6 unicast
+  maximum-paths ebgp 32
+{% if host.data.underlay_loopbacks[0].ipv6 is defined %}
+  network {{ host.data.underlay_loopbacks[0].ipv6 }}
+{% endif %}
+ !
+{# Transit peers #}
+{% for interface in host.data.external_interfaces if interface.role == 'ipt' %}
+ neighbor {{ interface.ipv4 | peer_ip }}
+  remote-as {{ interface.asn }}
+  description {{ interface.peer_name }} [{{ interface.role }}]
+  address-family ipv4 unicast
+   route-policy RPL_TRANSIT_IN in
+   route-policy RPL_TRANSIT_OUT out
+  !
+{% if interface.ipv6 is defined %}
+  neighbor {{ interface.ipv6 | peer_ipv6 }}
+   remote-as {{ interface.asn }}
+   description {{ interface.peer_name }} [{{ interface.role }}] IPv6
+   address-family ipv6 unicast
+    route-policy RPL_TRANSIT_IN in
+    route-policy RPL_TRANSIT_OUT out
+   !
+{% endif %}
+{% endfor %}
+{# PNI peers #}
+{% for interface in host.data.external_interfaces if interface.role == 'pni' %}
+ neighbor {{ interface.ipv4 | peer_ip }}
+  remote-as {{ interface.asn }}
+  description {{ interface.peer_name }} [{{ interface.role }}]
+  address-family ipv4 unicast
+   route-policy RPL_PNI_IN in
+   route-policy RPL_PNI_OUT out
+  !
+{% if interface.ipv6 is defined %}
+  neighbor {{ interface.ipv6 | peer_ipv6 }}
+   remote-as {{ interface.asn }}
+   description {{ interface.peer_name }} [{{ interface.role }}] IPv6
+   address-family ipv6 unicast
+    route-policy RPL_PNI_IN in
+    route-policy RPL_PNI_OUT out
+   !
+{% endif %}
+{% endfor %}
+{# Private PNI (orphan) peers #}
+{% for interface in host.data.external_interfaces if interface.role == 'ppni' %}
+ neighbor {{ interface.ipv4 | peer_ip }}
+  remote-as {{ interface.asn }}
+  description {{ interface.peer_name }} [{{ interface.role }}]
+  address-family ipv4 unicast
+   route-policy RPL_PNI_IN in
+   route-policy RPL_PNI_OUT out
+  !
+{% endfor %}
+{# IXP peers #}
+{% for interface in host.data.external_interfaces if interface.role == 'ixp' %}
+{# IXP uses dynamic neighbors via peer-set or explicit config #}
+{% endfor %}
+{# Server (cache) peers via dynamic listen #}
+{% for asn in host.get("server_peer_asns", []) %}
+ neighbor-group SERVERS
+  remote-as {{ asn }}
+  address-family ipv4 unicast
+   route-policy RPL_SERVER_IN in
+   route-policy RPL_SERVER_OUT out
+  !
+  address-family ipv6 unicast
+   route-policy RPL_SERVER_IN in
+   route-policy RPL_SERVER_OUT out
+  !
+ !
+{% endfor %}
+!
+root
+!

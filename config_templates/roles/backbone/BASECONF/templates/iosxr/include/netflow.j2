@@ -1,0 +1,15 @@
+flow exporter-map EXPORTER
+ version ipfix
+ transport udp 2055
+ source MgmtEth{{ host.data.management_int }}
+ destination {{ host.get("telemetry_server", "") }} vrf MGMT
+!
+flow monitor-map MONITOR
+ record ipv4
+ exporter EXPORTER
+ cache entries 500000
+ cache timeout active 60
+!
+sampler-map SAMPLER
+ random 1 out-of 4096
+!

@@ -1,0 +1,9 @@
+interface MgmtEth{{ host.data.management_int }}
+ description MANAGEMENT
+ ipv4 address {{ host.data.management_0 }}
+!
+router static
+ address-family ipv4 unicast
+  0.0.0.0/0 {{ host.data.management_gw }}
+ !
+!

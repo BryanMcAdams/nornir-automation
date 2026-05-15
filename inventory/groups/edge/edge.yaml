@@ -1,0 +1,57 @@
+all_edge:
+  groups:
+    - edge_acl
+  data:
+    network: edge
+
+    asn: 65300
+
+    tacacs_servers:
+      - 10.102.128.50
+
+    dns_domain: net.meridian.example.com
+    primary_dns_server: 10.102.120.12
+
+    ntp_servers:
+      - 10.102.120.32
+      - 10.102.120.37
+
+    logging_servers:
+      - ip: 10.102.2.29
+        port: 5514
+
+    snmp_server: 10.102.120.26
+    snmp_contact: netops@meridian-networks.example.com
+
+    bfd: true
+    bob: true
+
+    netflow: true
+    sflow_destinations:
+      - ip: 198.51.100.251
+        port: 20013
+    sflow_sample_rate: 10000
+    sflow_polling_interval: 10
+
+    grpc_port: 57400
+
+    server_peer_asns:
+      - 65000
+
+    route_server_v4: 198.51.100.51
+
+    rtbh_communities:
+      COGENT: "174:991"
+      NTT: "2914:666"
+      LUMEN: "3356:9999"
+      ARELION: "1299:666"
+      GTT: "3257:2666"
+      ZAYO: "6461:5990"
+
+    groups:
+      - BASECONF
+      - DATAPLANE
+      - IGP
+      - BGP
+      - ACL
+      - BFD

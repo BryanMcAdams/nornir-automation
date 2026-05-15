@@ -1,0 +1,14 @@
+{# FlexVPN BGP peering over tunnel #}
+{% set site = host.name.split('.')[1] | upper %}
+{% set local_asn = host.get("bgp_asns", {}).get(site, "64899") %}
+!
+router bgp {{ local_asn }}
+ bgp router-id {{ host.data.loopback0.ipv4 }}
+ bgp log-neighbor-changes
+ !
+ address-family ipv4 unicast
+  redistribute connected
+  neighbor 10.255.0.1 remote-as 65400
+  neighbor 10.255.0.1 activate
+ !
+!

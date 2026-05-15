@@ -1,0 +1,9 @@
+interface mgmt0
+  description MANAGEMENT
+  vrf member management
+  ip address {{ host.data.management_v4 }}
+  ipv6 address {{ host.data.management_v6 }}
+!
+vrf context management
+  ip route 0.0.0.0/0 {{ host.data.management_gw }}
+!

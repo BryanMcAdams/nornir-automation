@@ -1,0 +1,52 @@
+ecr01.sfo1:
+   hostname: 172.20.7.4
+   data:
+      network: edge
+      role: ecr
+      platform: iosxr
+      xr_7: true
+      management_int: 0/RP0/CPU0/0
+      management_gw: 172.20.7.1
+      management_0: 172.20.7.4/24
+
+      underlay_loopbacks:
+        - {name: "loopback0", descr: "MGMT_LOOPBACK", ipv4: "198.51.100.1/32", ipv6: "2001:db8:edge:4::1/128"}
+
+      bfd_multipath:
+        - {enable: true, location: 0/0}
+
+      # Internal IS-IS underlay links
+      internal_interfaces:
+        - {name: "Bundle-Ether1", remote: "ecr02.sfo1", remote_int: "BE1", ipv4: "172.20.6.202/31", bfd: true}
+
+      internal_bundle_members:
+        - {member: "HundredGigE0/0/0/93", id: 1, remote: "ecr02.sfo1", remote_int: "HundredGigE0/0/0/93"}
+        - {member: "HundredGigE0/0/0/94", id: 1, remote: "ecr02.sfo1", remote_int: "HundredGigE0/0/0/94"}
+
+      # External peering interfaces
+      external_interfaces:
+        # IP Transit - Cogent
+        - {name: "Bundle-Ether10", role: "ipt", peer_name: "Cogent", asn: 174, cid: "3-001-0001", ipv4: "192.0.2.1/31", ipv6: "2001:db8:peer:1::1/126", acl_inbound: true}
+        # PNI - Comcast
+        - {name: "Bundle-Ether12", role: "pni", peer_name: "Comcast", asn: 7922, cid: "PNI-0001", ipv4: "198.51.100.58/31", ipv6: "2001:db8:edge:a::58/127", acl_inbound: true}
+        # PNI Orphan - ATT (standalone physical)
+        - {name: "HundredGigE0/0/0/74", role: "ppni", peer_name: "ATT", asn: 7018, cid: "ATT-SFO-001", ipv4: "192.0.2.10/30", ipv6: "2001:db8:peer:2::1/64", acl_inbound: true}
+        # IXP - SFO-IX
+        - {name: "Bundle-Ether17", role: "ixp", peer_name: "SFO-IX", ipv4: "198.51.100.150/23", ipv6: "2001:db8:ix:6::1/64", acl_inbound: true, ixp_subnet_v4: "198.51.100.0/23", ixp_subnet_v6: "2001:db8:ix:6::/64"}
+
+      external_bundle_members:
+        # Cogent (BE10)
+        - {member: "HundredGigE0/0/0/88", id: 10, role: "ipt", peer_name: "Cogent", asn: 174, cid: "3-001-0001"}
+        - {member: "HundredGigE0/0/0/89", id: 10, role: "ipt", peer_name: "Cogent", asn: 174, cid: "3-001-0002"}
+
+      # Host/Server interfaces
+      host_interfaces:
+        - {name: "HundredGigE0/0/0/0", remote: "CACHE01.SFO1", remote_int: "P-3/1", ipv4: "172.20.4.0/31", ipv6: "2001:db8:edge:srv::/127"}
+        - {name: "HundredGigE0/0/0/1", remote: "CACHE02.SFO1", remote_int: "P-3/1", ipv4: "172.20.4.2/31", ipv6: "2001:db8:edge:srv::2/127"}
+        - {name: "HundredGigE0/0/0/2", remote: "CACHE03.SFO1", remote_int: "P-3/1", ipv4: "172.20.4.4/31", ipv6: "2001:db8:edge:srv::4/127"}
+        - {name: "HundredGigE0/0/0/3", remote: "CACHE04.SFO1", remote_int: "P-3/1", ipv4: "172.20.4.6/31", ipv6: "2001:db8:edge:srv::6/127"}
+
+   groups:
+      - SFO1
+      - all_edge
+      - iosxr

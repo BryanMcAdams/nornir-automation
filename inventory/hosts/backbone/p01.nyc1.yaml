@@ -1,0 +1,82 @@
+p01.nyc1:
+   hostname: 10.100.225.41
+   data:
+      network: backbone
+      role: ProviderCore
+      platform: iosxr
+      xr_7: true
+      dnx: false
+      management_int: 0/RP0/CPU0/0
+      management_gw: 10.100.225.1
+      management_0: 10.100.225.41/25
+      max_sid_depth: 10
+      bgp_rrc: false
+      bgp_rr: false
+      netflow: false
+      xrd: false
+      installed_modules:
+        - slot: 0/0
+          type: 8K-MPA-16H
+        - slot: 0/6
+          type: 8608-4xQDD
+
+      port_hw_module:
+        - location: 0/0
+          instance: 0
+          port_ranges:
+            - port: 0
+              mode: 400
+
+      static_routes:
+        - {enable: false}
+
+      ebgp_peers:
+        - { enable: false }
+
+      ibgp_peers:
+        - { enable: false }
+
+      optics:
+        - {enable: false}
+
+      breakout:
+        - {enable: false}
+
+      Flex_Algo_Membership:
+         - 128
+         - 129
+
+      bfd_multipath:
+        - {enable: true, location: 0/0 }
+
+      bundle_members:
+        - {enable: true, member: FH0/6/0/0, id: 1, remote: "pe01.nyc1", remote_int: "FH0/1/0/16", macsec: true}
+        - {enable: true, member: FH0/6/0/1, id: 2, remote: "pe02.nyc1", remote_int: "FH0/1/0/16", macsec: true}
+        - {enable: true, member: Hu0/0/0/0, id: 3, remote: "p02.nyc1", remote_int: "Hu0/0/0/0", macsec: true}
+        - {enable: true, member: Hu0/0/0/1, id: 3, remote: "p02.nyc1", remote_int: "Hu0/0/0/1", macsec: true}
+        - {enable: true, member: Hu0/0/0/4, id: 10, remote: "p01.den1", remote_int: "Hu0/0/0/4", macsec: true}
+        - {enable: true, member: Hu0/0/0/5, id: 10, remote: "p01.den1", remote_int: "Hu0/0/0/5", macsec: true}
+
+      network_interfaces:
+        - {name: Bundle-Ether1, remote: "pe01.nyc1", vlan: 0, color: RED, igp_metric: 100, ipv4: 10.100.9.11/31, mtu: 9216}
+        - {name: Bundle-Ether2, remote: "pe02.nyc1", vlan: 0, color: RED, igp_metric: 100, ipv4: 10.100.9.14/31, mtu: 9216}
+        - {name: Bundle-Ether3, remote: "p02.nyc1", vlan: 0, color: 0, igp_metric: 50, ipv4: 10.100.9.16/31, mtu: 9216}
+        - {name: Bundle-Ether10, remote: "p01.den1", vlan: 0, color: RED, igp_metric: 500, ipv4: 10.100.9.100/31, mtu: 9216}
+
+      underlay_loopback:
+          loopback0: 10.100.4.1
+
+      multicast:
+        interfaces:
+          - {name: Loopback0 }
+          - {name: Bundle-Ether1 }
+          - {name: Bundle-Ether2 }
+          - {name: Bundle-Ether3 }
+          - {name: Bundle-Ether10 }
+
+   groups:
+      - ProviderCore
+      - NYC1
+      - all_bb
+      - iosxr
+      - platform8608

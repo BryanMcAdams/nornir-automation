@@ -1,0 +1,93 @@
+all_bb:
+  data:
+    loopbackprefix: 10.100.
+    loopbackcidr: /32
+
+    tacacs_servers:
+      - 10.100.40.50
+
+    primary_dns_server: 10.100.1.50
+
+    primary_ntp_server: 10.100.192.15
+
+    snmp_server: 10.100.120.26
+
+    bfd: true
+
+    bob: true
+
+    mpls_mldp: true
+
+    rp_address: 10.100.255.255
+
+    msdp: true
+
+    sr_prefer: true
+
+    sr_pm: true
+
+    Auth: true
+
+    Flex: true
+
+    xr_srgb_start: 100000
+    xr_srgb_end: 640000
+
+    macsec: true
+    macsec_key_algo: aes-256-cmac
+    macsec_cipher_suite: GCM-AES-128
+
+    Flex_Algos:
+      - name: 128
+        descr: RED
+        affinity: include-all
+        affinity_color: RED
+      - name: 129
+        descr: BLUE
+        affinity: include-all
+        affinity_color: BLUE
+
+    Flex_Affinities:
+      - name: RED
+        bitpos: 1
+      - name: BLUE
+        bitpos: 2
+
+    asn: 65400
+
+    telemetry_enable: true
+    telemetry_server: 10.100.50.146
+    grpc_port: 50051
+
+    splunk_enable: true
+    splunk_server: 10.100.2.29
+    splunk_syslog_port: 5514
+
+    msdp_peers:
+      - ip: 10.100.255.0
+        descr: brt01.nyc1
+      - ip: 10.100.255.1
+        descr: brt02.nyc1
+
+    rendezvous_points:
+      - rp: 10.100.255.30
+        site: NYC1
+        groups:
+          - 239.100.0.0/16
+
+      - rp: 10.101.255.30
+        site: DEN1
+        groups:
+          - 239.101.0.0/16
+
+      - rp: 10.100.255.255
+        site: GLOBAL
+        groups:
+          - 239.200.0.0/16
+          - 239.201.0.0/16
+
+    groups:
+      - BASECONF
+      - DATAPLANE
+      - IGP
+      - BFD

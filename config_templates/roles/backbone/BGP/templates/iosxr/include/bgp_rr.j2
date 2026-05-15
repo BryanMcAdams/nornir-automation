@@ -1,0 +1,17 @@
+{# Route Reflector BGP configuration - only rendered on RR devices #}
+router bgp {{host.get("asn", "")}}
+ nsr
+ bgp router-id {{ host.data.underlay_loopback.loopback0 }}
+ bgp cluster-id {{ host.data.underlay_loopback.loopback0 }}
+ !
+ address-family vpnv4 unicast
+ !
+ address-family vpnv6 unicast
+ !
+ address-family l2vpn evpn
+ !
+ address-family ipv4 mvpn
+ !
+!
+root
+!

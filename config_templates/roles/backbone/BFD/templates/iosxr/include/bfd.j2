@@ -1,0 +1,20 @@
+{% if host.get("bfd", "") %}
+bfd
+ multipath include location {{ host.data.bfd_multipath[0].location }}
+{% for loc in host.data.bfd_multipath if loc.enable %}
+ multipath include location {{ loc.location }}
+{% endfor %}
+!
+{% endif %}
+{% if host.get("bob", "") %}
+router isis BACKBONE
+{% for interface in host.data.network_interfaces %}
+ interface {{ interface.name }}
+  bfd minimum-interval 50
+  bfd multiplier 3
+  bfd fast-detect ipv4
+  bfd fast-detect ipv6
+  !
+{% endfor %}
+!
+{% endif %}

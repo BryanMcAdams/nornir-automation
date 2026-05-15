@@ -1,0 +1,38 @@
+leaf0101.den1:
+   hostname: 10.101.224.87
+   data:
+      network: fabric
+      role: leaf
+      platform: nxos
+      pod: a
+      management_gw: 10.101.224.1
+      management_v4: 10.101.224.87/24
+      management_v6: 2001:db8:101:301::87/64
+      partner_ka: 10.101.224.88
+
+      breakouts:
+
+      underlay_loopbacks:
+        - {name: "loopback0", descr: "MGMT_LOOPBACK", ipv4: "10.101.0.57/32", ipv6: "2001:db8:101:200::57/128"}
+        - {name: "loopback1", descr: "VTEP_LOOPBACK", ipv4: "10.101.4.76/32", secondary: "10.101.4.75/32", ipv6: "2001:db8:101:210::76/128"}
+
+      virtual_interfaces:
+        - {vlan: 100, descr: "leaf0102.den1", vrf: "underlay", ipv4: "10.101.9.188/31", ipv6: "2001:db8:101:2c0::188/127"}
+        - {vlan: 103, descr: "SECURE | leaf0102.den1", vrf: "vxlan_secure", ipv4: "10.101.92.114/31", ipv6: "2001:db8:101:10c1::114/127"}
+
+      network_interfaces:
+        - {name: "Ethernet1/49", remote: "spine01.den1", remote_int: "Eth1/1", ipv4: "10.101.9.190/31", ipv6: "2001:db8:101:2c0::190/127", mtu: 9214}
+        - {name: "Ethernet1/50", remote: "spine02.den1", remote_int: "Eth1/1", ipv4: "10.101.9.192/31", ipv6: "2001:db8:101:2c0::192/127", mtu: 9214}
+        - {name: "Ethernet1/51", remote: "spine03.den1", remote_int: "Eth1/1", ipv4: "10.101.9.194/31", ipv6: "2001:db8:101:2c0::194/127", mtu: 9214}
+        - {name: "Ethernet1/52", remote: "spine04.den1", remote_int: "Eth1/1", ipv4: "10.101.9.196/31", ipv6: "2001:db8:101:2c0::196/127", mtu: 9214}
+
+      lag_members:
+        - {enable: true, mlag: true, member: "Ethernet1/53", id: 1, remote: "leaf0102.den1", remote_int: "Eth1/53", mtu: 9214}
+        - {enable: true, mlag: true, member: "Ethernet1/54", id: 1, remote: "leaf0102.den1", remote_int: "Eth1/54", mtu: 9214}
+
+   groups:
+      - DEN1
+      - fabric
+      - leaf
+      - nxos
+      - platformC93600CD-GX

@@ -1,0 +1,27 @@
+spine01.den1:
+   hostname: 10.101.224.103
+   data:
+      network: fabric
+      role: spine
+      platform: nxos
+      management_gw: 10.101.224.1
+      management_v4: 10.101.224.103/24
+      management_v6: 2001:db8:101:301::103/64
+
+      breakouts:
+
+      underlay_loopbacks:
+        - {name: "loopback0", descr: "MGMT_LOOPBACK", ipv4: "10.101.0.237/32", ipv6: "2001:db8:101:200::237/128"}
+
+      network_interfaces:
+        - {name: "port-channel3001", remote: "fabric01.den1", remote_int: "po3003", ipv4: "10.101.9.222/31", ipv6: "2001:db8:101:2c0::1ec/127", mtu: 9214}
+
+      lag_members:
+        - {enable: true, mlag: false, member: "Ethernet1/31", id: 3001, remote: "fabric01.den1", remote_int: "Eth1/5", mtu: 9214}
+        - {enable: true, mlag: false, member: "Ethernet1/32", id: 3001, remote: "fabric01.den1", remote_int: "Eth1/6", mtu: 9214}
+
+   groups:
+      - DEN1
+      - fabric
+      - nxos
+      - platformC9332D-GX2B

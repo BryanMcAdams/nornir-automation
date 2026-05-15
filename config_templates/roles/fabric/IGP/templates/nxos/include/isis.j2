@@ -1,0 +1,14 @@
+router isis FABRIC
+  net 49.0001.{{ host.data.underlay_loopbacks[0].ipv4 | ip | replace('.', '') }}.00
+  is-type level-2
+  log-adjacency-changes
+  address-family ipv4 unicast
+  address-family ipv6 unicast
+!
+{% for interface in host.data.network_interfaces %}
+interface {{ interface.name }}
+  isis network point-to-point
+  ip router isis FABRIC
+  isis circuit-type level-2
+!
+{% endfor %}

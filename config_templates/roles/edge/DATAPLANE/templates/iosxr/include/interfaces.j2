@@ -1,0 +1,65 @@
+{# Loopback interfaces #}
+{% for loopback in host.data.underlay_loopbacks %}
+interface {{ loopback.name }}
+ description {{ loopback.descr }}
+ ipv4 address {{ loopback.ipv4 }}
+{% if loopback.ipv6 is defined %}
+ ipv6 address {{ loopback.ipv6 }}
+{% endif %}
+!
+{% endfor %}
+!
+{# Internal cross-connect interfaces (IS-IS underlay) #}
+{% for interface in host.data.internal_interfaces %}
+interface {{ interface.name }}
+ description [remote:{{ interface.remote }}] [remote_int:{{ interface.remote_int }}]
+ ipv4 address {{ interface.ipv4 }}
+ load-interval 30
+!
+{% endfor %}
+!
+{# Internal bundle members #}
+{% for bundle in host.data.internal_bundle_members %}
+interface {{ bundle.member }}
+ description [remote:{{ bundle.remote }}] [remote_int:{{ bundle.remote_int }}]
+ bundle id {{ bundle.id }} mode active
+ carrier-delay up 0 down 0
+ load-interval 30
+!
+{% endfor %}
+!
+{# External peering interfaces #}
+{% for interface in host.data.external_interfaces %}
+interface {{ interface.name }}
+ description [peer:{{ interface.peer_name }}] [role:{{ interface.role }}]{% if interface.cid is defined %} [cid:{{ interface.cid }}]{% endif %}
+
+ ipv4 address {{ interface.ipv4 }}
+{% if interface.ipv6 is defined %}
+ ipv6 address {{ interface.ipv6 }}
+{% endif %}
+ load-interval 30
+!
+{% endfor %}
+!
+{# External bundle members #}
+{% for bundle in host.data.external_bundle_members %}
+interface {{ bundle.member }}
+ description [peer:{{ bundle.peer_name }}] [role:{{ bundle.role }}]{% if bundle.cid is defined %} [cid:{{ bundle.cid }}]{% endif %}
+
+ bundle id {{ bundle.id }} mode active
+ carrier-delay up 0 down 0
+ load-interval 30
+!
+{% endfor %}
+!
+{# Host/Server interfaces #}
+{% for interface in host.data.host_interfaces %}
+interface {{ interface.name }}
+ description [remote:{{ interface.remote }}] [remote_int:{{ interface.remote_int }}]
+ ipv4 address {{ interface.ipv4 }}
+{% if interface.ipv6 is defined %}
+ ipv6 address {{ interface.ipv6 }}
+{% endif %}
+ load-interval 30
+!
+{% endfor %}
